@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Blessing Mental Health and HIV Care</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: 'Arial', sans-serif;
+        background-color: #faf7f4;
+        color: #2c2c2c;
+      }
+
+      .navbar {
+        background-color: #1a3c34;
+        padding: 15px 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      .logo {
+        color: #d4a853;
+        font-size: 22px;
+        font-weight: bold;
+        letter-spacing: 1px;
+      }
+
+      .nav-links a {
+        color: white;
+        text-decoration: none;
+        margin-left: 15px;
+        font-size: 14px;
+        transition: color 0.3s;
+      }
+
+      .nav-links a:hover {
+        color: #d4a853;
+      }
+
+      .page {
+        display: none;
+        min-height: 90vh;
+      }
+
+      .page.active {
+        display: block;
+      }
+
+      .hero {
+        background: linear-gradient(135deg, #1a3c34, #2d6a4f);
+        color: white;
+        text-align: center;
+        padding: 60px 20px;
+      }
+
+      .profile-pic {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid #d4a853;
+        margin-bottom: 20px;
+      }
+
+      .hero h1 {
+        font-size: 28px;
+        color: #d4a853;
+        margin-bottom: 10px;
+      }
+
+      .hero-sub {
+        font-size: 15px;
+        color: #a8d5b5;
+        margin-bottom: 15px;
+      }
+
+      .hero-text {
+        font-size: 16px;
+        color: #e8f5e9;
+        max-width: 500px;
+        margin: 0 auto 25px;
+        line-height: 1.7;
+      }
+
+      .btn {
+        background-color: #d4a853;
+        color: #1a3c34;
+        padding: 12px 25px;
+        border: none;
+        border-radius: 25px;
+        font-size: 15px;
+        font-weight: bold;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        margin: 8px;
+        transition: background 0.3s;
+      }
+
+      .btn:hover {
+        background-color: #c4943e;
+      }
+
+      .btn-outline {
+        background-color: transparent;
+        border: 2px solid #d4a853;
+        color: #d4a853;
+      }
+
+      .btn-outline:hover {
+        background-color: #d4a853;
+        color: #1a3c34;
+      }
+
+      .section {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 20px;
+        padding: 40px 20px;
+        background-color: #faf7f4;
+      }
+
+      .card {
+        background-color: white;
+        border-radius: 15px;
+        padding: 30px 20px;
+        width: 250px;
+        text-align: center;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        border-top: 4px solid #2d6a4f;
+      }
+
+      .card h3 {
+        color: #1a3c34;
+        margin-bottom: 10px;
+        font-size: 18px;
+      }
+
+      .card p {
+        color: #666;
+        font-size: 14px;
+        line-height: 1.6;
+      }
+
+      .container {
+        max-width: 700px;
+        margin: 40px auto;
+        padding: 40px 20px;
+        text-align: center;
+      }
+
+      .container h2 {
+        color: #1a3c34;
+        font-size: 28px;
+        margin-bottom: 10px;
+      }
+
+      .container h3 {
+        color: #1a3c34;
+        font-size: 20px;
+        margin: 25px 0 15px;
+      }
+
+      .sub {
+        color: #888;
+        margin-bottom: 30px;
+        font-size: 15px;
+      }
+
+      .bio {
+        font-size: 16px;
+        line-height: 1.8;
+        color: #444;
+        margin-bottom: 15px;
+        text-align: left;
+      }
+
+      ul {
+        list-style: none;
+        padding: 0;
+      }
+
+      li {
+        font-size: 15px;
+        margin: 10px 0;
+        background-color: #eef5f0;
+        padding: 12px 20px;
+        border-radius: 10px;
+        text-align: left;
+        border-left: 4px solid #2d6a4f;
+      }
+
+      .product-card {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        overflow: hidden;
+        margin: 20px auto;
+        max-width: 600px;
+        text-align: left;
+      }
+
+      .product-img {
+        width: 100%;
+        max-height: 300px;
+        object-fit: cover;
+      }
+
+      .product-info {
+        padding: 25px;
+      }
+
+      .product-info h3 {
+        color: #1a3c34;
+        font-size: 22px;
+        margin-bottom: 5px;
+      }
+
+      .product-sub {
+        color: #2d6a4f;
+        font-style: italic;
+        margin-bottom: 15px;
+        font-size: 14px;
+      }
+
+      .product-desc {
+        color: #555;
+        line-height: 1.7;
+        font-size: 15px;
+        margin-bottom: 15px;
+      }
+
+      .price {
+        font-size: 20px;
+        font-weight: bold;
+        color: #d4a853;
+        margin-bottom: 15px;
+      }
+
+      .product-btns {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .contact-list li {
+        background-color: white;
+        border-left: 4px solid #d4a853;
+      }
+
+      .contact-list a {
+        color: #1a3c34;
+        text-decoration: none;
+        font-weight: bold;
+      }
+
+      .contact-list a:hover {
+        color: #d4a853;
+      }
+
+      /* TESTIMONIALS */
+      .testimonials-section {
+        background-color: #1a3c34;
+        padding: 50px 20px;
+        text-align: center;
+      }
+
+      .testimonials-section h2 {
+        color: #d4a853;
+        font-size: 28px;
+        margin-bottom: 10px;
+      }
+
+      .testimonials-section .sub {
+        color: #a8d5b5;
+        margin-bottom: 30px;
+      }
+
+      .testimonials-grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+
+      .testimonial-card {
+        background-color: #fff8f3;
+        border-radius: 15px;
+        padding: 25px;
+        max-width: 280px;
+        text-align: left;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        border-top: 4px solid #d4a853;
+      }
+
+      .testimonial-card p {
+        font-size: 14px;
+        line-height: 1.8;
+        color: #444;
+        font-style: italic;
+        margin-bottom: 15px;
+      }
+
+      .testimonial-name {
+        font-weight: bold;
+        color: #1a3c34;
+        font-size: 15px;
+      }
+
+      .testimonial-info {
+        font-size: 13px;
+        color: #888;
+      }
+
+      .stars {
+        color: #d4a853;
+        font-size: 16px;
+        margin-bottom: 10px;
+      }
+
+      /* BLOG */
+      .blog-grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+        padding: 20px;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+
+      .blog-card {
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        overflow: hidden;
+        max-width: 280px;
+        text-align: left;
+        cursor: pointer;
+        transition: transform 0.3s;
+      }
+
+      .blog-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .blog-banner {
+        background: linear-gradient(135deg, #1a3c34, #2d6a4f);
+        padding: 30px 20px;
+        text-align: center;
+        font-size: 40px;
+      }
+
+      .blog-content {
+        padding: 20px;
+      }
+
+      .blog-tag {
+        background-color: #eef5f0;
+        color: #2d6a4f;
+        font-size: 11px;
+        font-weight: bold;
+        padding: 4px 10px;
+        border-radius: 20px;
+        display: inline-block;
+        margin-bottom: 10px;
+      }
+
+      .blog-content h3 {
+        color: #1a3c34;
+        font-size: 16px;
+        margin-bottom: 8px;
+        line-height: 1.4;
+      }
+
+      .blog-content p {
+        color: #666;
+        font-size: 13px;
+        line-height: 1.6;
+        margin-bottom: 15px;
+      }
+
+      .blog-meta {
+        font-size: 12px;
+        color: #aaa;
+      }
+
+      /* BLOG POST */
+      .blog-post {
+        display: none;
+        max-width: 700px;
+        margin: 30px auto;
+        padding: 20px;
+      }
+
+      .blog-post.active {
+        display: block;
+      }
+
+      .blog-post h2 {
+        color: #1a3c34;
+        font-size: 24px;
+        margin-bottom: 15px;
+        line-height: 1.4;
+      }
+
+      .blog-post-meta {
+        color: #888;
+        font-size: 13px;
+        margin-bottom: 20px;
+        padding-bottom: 15px;
+        border-bottom: 2px solid #eef5f0;
+      }
+
+      .blog-post p {
+        color: #444;
+        font-size: 15px;
+        line-height: 1.9;
+        margin-bottom: 15px;
+      }
+
+      .blog-post h3 {
+        color: #1a3c34;
+        font-size: 18px;
+        margin: 20px 0 10px;
+      }
+
+      .back-btn {
+        background-color: #eef5f0;
+        color: #1a3c34;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 20px;
+        font-size: 14px;
+        font-weight: bold;
+        cursor: pointer;
+        margin-bottom: 25px;
+        display: inline-block;
+      }
+
+      .footer {
+        background-color: #1a3c34;
+        color: #a8d5b5;
+        text-align: center;
+        padding: 25px;
+        font-size: 14px;
+        line-height: 2;
+      }
+
+      /* WHATSAPP BUTTON */
+      .whatsapp-float {
+        position: fixed;
+        bottom: 25px;
+        right: 20px;
+        background-color: #25d366;
+        color: white;
+        border-radius: 50px;
+        padding: 12px 20px;
+        font-size: 15px;
+        font-weight: bold;
+        text-decoration: none;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        z-index: 999;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      @media (max-width: 600px) {
+        .navbar {
+          flex-direction: column;
+          gap: 10px;
+          text-align: center;
+          padding: 15px;
+        }
+
+        .nav-links a {
+          margin: 0 6px;
+          font-size: 12px;
+        }
+
+        .logo {
+          font-size: 18px;
+        }
+
+        .hero {
+          padding: 40px 15px;
+        }
+
+        .hero h1 {
+          font-size: 22px;
+        }
+
+        .hero-text {
+          font-size: 14px;
+        }
+
+        .card {
+          width: 90%;
+        }
+
+        .container {
+          padding: 20px 15px;
+        }
+
+        .product-card {
+          margin: 10px;
+        }
+
+        .product-info {
+          padding: 15px;
+        }
+
+        .product-btns {
+          flex-direction: column;
+        }
+
+        .btn {
+          width: 100%;
+          text-align: center;
+        }
+
+        .profile-pic {
+          width: 120px;
+          height: 120px;
+        }
+
+        .testimonial-card {
+          max-width: 90%;
+        }
+
+        .blog-card {
+          max-width: 90%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- NAVIGATION -->
+    <div class="navbar">
+      <div class="logo">Blessing Miracle</div>
+      <div class="nav-links">
+        <a href="#" onclick="showPage('home')">Home</a>
+        <a href="#" onclick="showPage('about')">About</a>
+        <a href="#" onclick="showPage('products')">Products</a>
+        <a href="#" onclick="showPage('blog')">Blog</a>
+        <a href="#" onclick="showPage('contact')">Contact</a>
+      </div>
+    </div>
+
+    <!-- HOME PAGE -->
+    <div id="home" class="page active">
+      <div class="hero">
+        <img src="https://i.ibb.co/tpPch9sP/file-0000000029c871f4860475ee4b9f9092-2.png" alt="Miracle Blessing" class="profile-pic"/>
+        <h1>Miracle Blessing Ebrameta</h1>
+        <p class="hero-sub">Mental Health Advocate | HIV Care Specialist | Author</p>
+        <p class="hero-text">Inspiring lives and transforming minds through education, advocacy and compassionate care.</p>
+        <button class="btn" onclick="showPage('products')">Explore My Work</button>
+        <button class="btn btn-outline" onclick="showPage('blog')">Read My Blog</button>
+      </div>
+
+      <div class="section">
+        <div class="card">
+          <h3>📚 Education</h3>
+          <p>Empowering people with knowledge about mental health and HIV care.</p>
+        </div>
+        <div class="card">
+          <h3>💚 Advocacy</h3>
+          <p>Breaking stigma and creating safe spaces for healing and growth.</p>
+        </div>
+        <div class="card">
+          <h3>✨ Inspiration</h3>
+          <p>Helping individuals find strength, hope and purpose every day.</p>
+        </div>
+      </div>
+
+      <!-- TESTIMONIALS ON HOME PAGE -->
+      <div class="testimonials-section">
+        <h2>What People Are Saying 💬</h2>
+        <p class="sub">Real stories from real people whose lives have been transformed</p>
+        <div class="testimonials-grid">
+          <div class="testimonial-card">
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <p>"I was drowning in stress and silence. Your brand helped me heal, find peace, and feel like myself again."</p>
+            <div class="testimonial-name">Ademuyi Olamigoke</div>
+            <div class="testimonial-info">Civil Servant · Ondo State</div>
+          </div>
+          <div class="testimonial-card">
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <p>"I was deeply depressed and losing hope as a student. Your brand gave me support, practical coping tools, and the strength to keep going."</p>
+            <div class="testimonial-name">Marcus Peculiar</div>
+            <div class="testimonial-info">Student · Abuja</div>
+          </div>
+          <div class="testimonial-card">
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <p>"As a depressed wife and mother also dealing with emotional abuse, I felt lost and emotionally exhausted. Your brand helped me rebuild confidence, manage my emotions, and believe in my future again."</p>
+            <div class="testimonial-name">Owoniyi Olabimpe</div>
+            <div class="testimonial-info">Business Woman · Lagos</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ABOUT PAGE -->
+    <div id="about" class="page">
+      <div class="container">
+        <img src="https://i.ibb.co/tpPch9sP/file-0000000029c871f4860475ee4b9f9092-2.png" alt="Miracle Blessing" class="profile-pic"/>
+        <h2>About Me</h2>
+        <p class="bio">My name is Miracle Blessing Ebrameta and I am from Iyhara in Ughelli South Local Government Area of Delta State, Nigeria. I am a passionate Mental Health Advocate and HIV Care Specialist dedicated to transforming lives through education, compassion and inspiration.</p>
+        <p class="bio">I believe that every person deserves access to mental wellness and quality healthcare. Through my work, my books and my online presence I am committed to breaking stigma, spreading hope and empowering individuals to live their best lives.</p>
+        <h3>Things I Love ❤️</h3>
+        <ul>
+          <li>📚 Reading inspiring books and stories</li>
+          <li>🎵 Music</li>
+          <li>✈️ Travelling</li>
+          <li>🎉 Uplifting events and gatherings</li>
+          <li>👗 Fashion</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- PRODUCTS PAGE -->
+    <div id="products" class="page">
+      <div class="container">
+        <h2>My Products</h2>
+        <p class="sub">Resources designed to help you heal, grow and thrive.</p>
+        <div class="product-card">
+          <img src="https://i.ibb.co/4RFVHdHC/IMG-20260511-WA0001.jpg" alt="Beyond Stress Ebook" class="product-img"/>
+          <div class="product-info">
+            <h3>Beyond Stress</h3>
+            <p class="product-sub">A Proven Path to Improving Your Mental Wellbeing</p>
+            <p class="product-desc">Feeling overwhelmed by stress and anxiety? This powerful ebook gives you practical, proven tools to cope with stress, manage anxiety and take back control of your mental health and wellbeing.</p>
+            <p class="price">🎁 FREE</p>
+            <div class="product-btns">
+              <a href="https://wa.me/2348163184269" target="_blank" class="btn">📱 Get on WhatsApp</a>
+              <a href="mailto:ebrametab@gmail.com" class="btn btn-outline">📧 Get via Email</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BLOG PAGE -->
+    <div id="blog" class="page">
+      <div class="container">
+        <h2>My Blog ✍️</h2>
+        <p class="sub">Practical tips and inspiring stories to help you heal and grow</p>
+      </div>
+
+      <!-- BLOG LIST -->
+      <div id="blog-list">
+        <div class="blog-grid">
+          <div class="blog-card" onclick="showPost('post1')">
+            <div class="blog-banner">🧠</div>
+            <div class="blog-content">
+              <span class="blog-tag">Mental Health</span>
+              <h3>5 Simple Ways to Manage Stress Daily</h3>
+              <p>Discover practical, proven strategies you can use every day to reduce stress and protect your mental wellbeing.</p>
+              <div class="blog-meta">By Miracle Blessing · May 2026</div>
+            </div>
+          </div>
+          <div class="blog-card" onclick="showPost('post2')">
+            <div class="blog-banner">💚</div>
+            <div class="blog-content">
+              <span class="blog-tag">HIV Awareness</span>
+              <h3>Breaking the Stigma Around HIV — What You Need to Know</h3>
+              <p>HIV stigma destroys lives. Let's talk about the truth, the facts and how we can build a more compassionate world.</p>
+              <div class="blog-meta">By Miracle Blessing · May 2026</div>
+            </div>
+          </div>
+          <div class="blog-card" onclick="showPost('post3')">
+            <div class="blog-banner">🌟</div>
+            <div class="blog-content">
+              <span class="blog-tag">Healing</span>
+              <h3>How to Rebuild Your Confidence After Emotional Abuse</h3>
+              <p>Emotional abuse leaves invisible wounds. Here is how to begin healing, reclaim your worth and believe in yourself again.</p>
+              <div class="blog-meta">By Miracle Blessing · May 2026</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BLOG POST 1 -->
+      <div id="post1" class="blog-post">
+        <button class="back-btn" onclick="showBlogList()">← Back to Blog</button>
+        <h2>5 Simple Ways to Manage Stress Daily</h2>
+        <div class="blog-post-meta">By Miracle Blessing Ebrameta · Mental Health · May 2026</div>
+        <p>Stress is something every human being experiences. But when stress becomes overwhelming and constant, it can seriously damage your mental health, your relationships and your quality of life. The good news is that there are simple, practical things you can do every single day to manage stress before it manages you.</p>
+        <h3>1. Start Your Morning With Intention 🌅</h3>
+        <p>How you start your morning sets the tone for your entire day. Instead of reaching for your phone the moment you wake up, take five minutes to breathe deeply, say a positive affirmation or simply sit in silence. This small habit can dramatically reduce your stress levels throughout the day.</p>
+        <h3>2. Move Your Body 🚶</h3>
+        <p>Exercise is one of the most powerful stress relievers available to us. You do not need a gym membership. A 20 minute walk, some stretching or even dancing in your room releases endorphins that naturally lift your mood and reduce anxiety.</p>
+        <h3>3. Talk to Someone You Trust 💬</h3>
+        <p>Stress grows in silence. When you bottle up your feelings, the pressure builds until it becomes unbearable. Find someone you trust — a friend, a family member or a professional — and share what you are going through. You will be amazed at how much lighter you feel after simply talking.</p>
+        <h3>4. Limit Social Media 📵</h3>
+        <p>Constant scrolling through social media exposes you to news, comparisons and negativity that can spike your stress levels without you even realising it. Set a limit of 30 minutes per day and notice how much calmer and more focused you feel.</p>
+        <h3>5. Rest Without Guilt 😴</h3>
+        <p>Rest is not laziness. Rest is medicine. Give yourself permission to rest, sleep and do nothing sometimes. Your mind and body need it to recover and function well. Protecting your rest is one of the greatest acts of self care you can practice.</p>
+        <p>Remember — managing stress is not about being perfect. It is about being consistent with small habits that add up to big changes over time. You deserve peace. Start today. 💚</p>
+      </div>
+
+      <!-- BLOG POST 2 -->
+      <div id="post2" class="blog-post">
+        <button class="back-btn" onclick="showBlogList()">← Back to Blog</button>
+        <h2>Breaking the Stigma Around HIV — What You Need to Know</h2>
+        <div class="blog-post-meta">By Miracle Blessing Ebrameta · HIV Awareness · May 2026</div>
+        <p>HIV stigma is one of the greatest barriers to effective healthcare in the world today. It stops people from getting tested, accessing treatment and living full, healthy lives. If we truly want to end HIV, we must first end the stigma surrounding it.</p>
+        <h3>What Is HIV Stigma? 🤔</h3>
+        <p>HIV stigma refers to the negative attitudes, beliefs and discrimination directed at people living with HIV. It is rooted in fear, misinformation and outdated beliefs about who gets HIV and how it is transmitted. This stigma causes people to hide their status, avoid testing and suffer in silence.</p>
+        <h3>The Facts About HIV 📋</h3>
+        <p>HIV is not a death sentence. With proper antiretroviral treatment, people living with HIV can live long, healthy and fulfilling lives. HIV is not transmitted through hugging, sharing food, shaking hands or casual contact. It is transmitted through specific bodily fluids — and it is entirely preventable.</p>
+        <h3>How Stigma Destroys Lives 💔</h3>
+        <p>When someone living with HIV faces rejection, judgment and discrimination, the emotional impact is devastating. Many people experience depression, anxiety and isolation as a result of stigma — not the virus itself. Stigma literally costs lives by keeping people away from the help they need.</p>
+        <h3>What You Can Do 💚</h3>
+        <p>Breaking stigma starts with education and compassion. Speak kindly about people living with HIV. Challenge misinformation when you hear it. Get tested regularly and encourage others to do the same. Treat every human being with the dignity and respect they deserve regardless of their health status.</p>
+        <p>Together we can build a world where no one has to suffer in silence because of stigma. That world starts with each of us making a choice to be informed, compassionate and kind. 💚</p>
+      </div>
+
+      <!-- BLOG POST 3 -->
+      <div id="post3" class="blog-post">
+        <button class="back-btn" onclick="showBlogList()">← Back to Blog</button>
+        <h2>How to Rebuild Your Confidence After Emotional Abuse</h2>
+        <div class="blog-post-meta">By Miracle Blessing Ebrameta · Healing · May 2026</div>
+        <p>Emotional abuse is one of the most painful and invisible forms of trauma. Unlike physical wounds, the scars of emotional abuse are carried on the inside — in your self worth, your voice and your ability to trust yourself and others. But healing is possible. Rebuilding your confidence after emotional abuse is one of the most courageous journeys you will ever take.</p>
+        <h3>Recognise What Happened to You 🪞</h3>
+        <p>The first step to healing is acknowledging that what you experienced was real and that it was not your fault. Emotional abuse often involves manipulation, criticism, control and belittling that makes you question your own reality. Recognising this is the beginning of your freedom.</p>
+        <h3>Surround Yourself With Safe People 🤝</h3>
+        <p>Healing happens in safe relationships. Seek out people who speak kindly to you, celebrate you and make you feel valued. Distance yourself from anyone who diminishes your worth. You deserve to be in spaces where you feel safe, seen and respected.</p>
+        <h3>Reconnect With Yourself 💛</h3>
+        <p>Emotional abuse often disconnects you from your own identity, desires and voice. Begin to reconnect with yourself by doing things you enjoy, rediscovering your interests and listening to your own feelings without judgment. Journaling, prayer and quiet reflection can be powerful tools in this process.</p>
+        <h3>Seek Professional Support 🧠</h3>
+        <p>There is no shame in seeking help from a therapist or counsellor. Professional support gives you a safe space to process your trauma, understand your patterns and develop healthy coping strategies. Asking for help is a sign of strength, not weakness.</p>
+        <h3>Be Patient With Yourself ❤️</h3>
+        <p>Healing is not linear. There will be good days and hard days. Be gentle and patient with yourself through the process. Celebrate every small step forward. You are not broken — you are healing. And healing takes time.</p>
+        <p>You are worthy of love, respect and a life filled with peace. No matter what you have been through, your story is not over. Your best chapters are still ahead. 💚</p>
+      </div>
+    </div>
+
+    <!-- CONTACT PAGE -->
+    <div id="contact" class="page">
+      <div class="container">
+        <h2>Get In Touch 📬</h2>
+        <p class="sub">I would love to hear from you. Reach out through any of the platforms below.</p>
+        <ul class="contact-list">
+          <li>📧 <a href="mailto:ebrametab@gmail.com">ebrametab@gmail.com</a></li>
+          <li>📱 <a href="https://wa.me/2348163184269">WhatsApp: +234 816 318 4269</a></li>
+          <li>📱 <a href="https://wa.me/2348053073277">WhatsApp: +234 805 307 3277</a></li>
+          <li>📸 <a href="https://instagram.com" target="_blank">Instagram: BLESSING | Mental Health and HIV Care</a></li>
+          <li>📘 <a href="https://facebook.com" target="_blank">Facebook: Blessing Healthcare</a></li>
+          <li>▶️ <a href="https://youtube.com" target="_blank">YouTube: BLESSING | Mental Health and HIV Care</a></li>
+          <li>🐦 <a href="https://twitter.com" target="_blank">Twitter: BLESSING | Mental Health and HIV Care</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+      <p>© 2026 Miracle Blessing Ebrameta | Mental Health & HIV Care</p>
+      <p>💚 Inspiring Lives. One Story at a Time.</p>
+    </div>
+
+    <!-- WHATSAPP FLOATING BUTTON -->
+    <a href="https://wa.me/2348163184269" target="_blank" class="whatsapp-float">
+      💬 Chat with me
+    </a>
+
+    <script>
+      function showPage(pageId) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById(pageId).classList.add('active');
+        showBlogList();
+        window.scrollTo(0, 0);
+      }
+
+      function showPost(postId) {
+        document.getElementById('blog-list').style.display = 'none';
+        document.querySelectorAll('.blog-post').forEach(p => p.classList.remove('active'));
+        document.getElementById(postId).classList.add('active');
+        window.scrollTo(0, 0);
+      }
+
+      function showBlogList() {
+        document.getElementById('blog-list').style.display = 'block';
+        document.querySelectorAll('.blog-post').forEach(p => p.classList.remove('active'));
+      }
+    </script>
+
+  </body>
+</html>
